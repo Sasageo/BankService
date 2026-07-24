@@ -1,0 +1,11 @@
+@BankTop_HostAddress = https://localhost:7266
+
+POST {{BankTop_HostAddress}}/api/Accounts
+Content-Type: application/json
+
+{
+  "owner": "Ivan",
+  "balance": 450
+}
+
+###
