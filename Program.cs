@@ -1,4 +1,5 @@
-
+using BankTop.Data;
+using Microsoft.EntityFrameworkCore;
 using BankTop.Services;
 
 namespace BankTop
@@ -15,7 +16,9 @@ namespace BankTop
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddSingleton<BankService>();
+            builder.Services.AddScoped<BankService>();
+
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite("Data source=Bank.db"));
 
             var app = builder.Build();
 

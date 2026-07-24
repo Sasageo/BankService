@@ -3,7 +3,7 @@
     public class BankAccount
     {
         private static int nextAccountId = 1000;
-        public int AccountId { get; }
+        public int Id { get; private set; }
         public string Owner { get; private set; }
         public decimal Balance { get; private set; }
 
@@ -14,14 +14,14 @@
             if (balance < 0)
                 throw new ArgumentException("Начальный баланс не может быть отрицательным.");
 
-            AccountId = ++nextAccountId;
+            Id = ++nextAccountId;
             Owner = owner;
             Balance = balance;
 
         }
         public override string ToString()
         {
-            return $"Id: {AccountId} \nВладелец: {Owner} \nБаланс: {Balance}";
+            return $"Id: {Id} \nВладелец: {Owner} \nБаланс: {Balance}";
         }
         public void Deposit(decimal amount)
         {

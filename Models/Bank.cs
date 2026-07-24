@@ -24,7 +24,7 @@
             //}
 
             //return null;
-            return accounts.FirstOrDefault(account => account.AccountId == ownerId); //Лямбда и LINQ, FirstOrDefault - Возвращает либо значение либо значение по умолчанию
+            return accounts.FirstOrDefault(account => account.Id == ownerId); //Лямбда и LINQ, FirstOrDefault - Возвращает либо значение либо значение по умолчанию
         }
 
         public void Transfer(int from, int to, decimal amount)
