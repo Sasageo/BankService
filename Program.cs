@@ -1,6 +1,7 @@
 using BankTop.Data;
-using Microsoft.EntityFrameworkCore;
+using BankTop.Middleware;
 using BankTop.Services;
+using Microsoft.EntityFrameworkCore;
 
 namespace BankTop
 {
@@ -34,6 +35,7 @@ namespace BankTop
 
             app.UseAuthorization();
 
+            app.UseMiddleware<ExceptionMiddleware>();
 
             app.MapControllers();
 
