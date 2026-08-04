@@ -13,27 +13,27 @@ namespace BankTop.Services
             this.db = db;
         }
 
-        public BankAccount CreateAccount(string owner, decimal balance)
+        public async Task<BankAccount> CreateAccount(string owner, decimal balance)
         {
             BankAccount account = new(owner,balance);
 
             db.Accounts.Add(account);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             return account;
         }
-        public IReadOnlyCollection<BankAccount> GetAccounts()
+        public async Task<IReadOnlyCollection<BankAccount>> GetAccounts()
         {
-            return db.Accounts.ToList();
+            return await db.Accounts.ToListAsync();
         }
-        public BankAccount? FindAccount(int id)
+        public async Task<BankAccount?> FindAccount(int id)
         {
-            return db.Accounts.Find(id);
+            return await db.Accounts.FindAsync(id);
         }
 
-        public BankAccount? DepositAccount(int id, decimal amount)
+        public async Task<BankAccount?> DepositAccount(int id, decimal amount)
         {
-            BankAccount? account = db.Accounts.Find(id);
+            BankAccount? account = await db.Accounts.FindAsync(id);
 
             if (account == null)
             {
@@ -41,13 +41,13 @@ namespace BankTop.Services
             }
 
             account.Deposit(amount);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             return account;
         }
-        public BankAccount? WithdrawAccount(int id, decimal amount)
+        public async Task<BankAccount?> WithdrawAccount(int id, decimal amount)
         {
-            BankAccount? account = db.Accounts.Find(id);
+            BankAccount? account = await db.Accounts.FindAsync(id);
 
             if (account == null)
             {
@@ -55,14 +55,14 @@ namespace BankTop.Services
             }
 
             account.Withdraw(amount);
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             return account;
         }
-        public List<BankAccount>? TransferAccount(int from, int to, decimal amount)
+        public async Task<List<BankAccount>?> TransferAccount(int from, int to, decimal amount)
         {
-            BankAccount? sender = db.Accounts.Find(from);
-            BankAccount? receiver = db.Accounts.Find(to);
+            BankAccount? sender = await db.Accounts.FindAsync(from);
+            BankAccount? receiver = await db.Accounts.FindAsync(to);
 
             if (sender == null || receiver == null)
             {
@@ -72,7 +72,7 @@ namespace BankTop.Services
             sender.Withdraw(amount);
             receiver.Deposit(amount);
 
-            db.SaveChanges();
+            await db.SaveChangesAsync();
 
             return new List<BankAccount> { sender, receiver };
         }

@@ -16,21 +16,21 @@ namespace BankTop.Controllers
         }
 
         [HttpGet]
-        public IReadOnlyCollection<BankAccount> GetAccounts()
+        public async Task<IReadOnlyCollection<BankAccount>> GetAccounts()
         {
-            return bankService.GetAccounts();
+            return await bankService.GetAccounts();
         }
 
         [HttpPost]
-        public BankAccount CreateAccount(CreateAccountRequest request)
+        public async Task<ActionResult<BankAccount>> CreateAccount(CreateAccountRequest request)
         {
-            return bankService.CreateAccount(request.Owner, request.Balance);
+            return await bankService.CreateAccount(request.Owner, request.Balance);
         }
 
         [HttpGet ("{id}")]
-        public ActionResult<BankAccount> FindAccount(int id)
+        public async Task<ActionResult<BankAccount>> FindAccount(int id)
         {
-            BankAccount? acc = bankService.FindAccount(id);
+            BankAccount? acc = await bankService.FindAccount(id);
 
             if(acc == null)
             {
@@ -41,9 +41,9 @@ namespace BankTop.Controllers
         }
 
         [HttpPost ("{id}/deposit")]
-        public ActionResult<BankAccount> DepositAccount(int id, decimal amount)
+        public async Task<ActionResult<BankAccount>> DepositAccount(int id, DepositRequest request)
         {
-            BankAccount? acc = bankService.DepositAccount(id, amount);
+            BankAccount? acc = await bankService.DepositAccount(id, request.Amount);
 
             if( acc == null)
             {
@@ -54,9 +54,9 @@ namespace BankTop.Controllers
         }
 
         [HttpPost ("{id}/withdraw")]
-        public ActionResult<BankAccount> WithdrawAccount(int id, WithdrawRequest request)
+        public async Task<ActionResult<BankAccount>> WithdrawAccount(int id, WithdrawRequest request)
         {
-            BankAccount? acc = bankService.WithdrawAccount(id, request.Amount);
+            BankAccount? acc = await bankService.WithdrawAccount(id, request.Amount);
 
             if (acc == null) 
             { 
@@ -66,9 +66,9 @@ namespace BankTop.Controllers
         }
 
         [HttpPost ("transfer")]
-        public ActionResult<List<BankAccount>> TransferAccount(TransferAccountsRequest request)
+        public async Task<ActionResult<List<BankAccount>>> TransferAccount(TransferAccountsRequest request)
         {
-            List<BankAccount>? accounts = bankService.TransferAccount(request.IdFrom, request.IdTo, request.Amount);
+            List<BankAccount>? accounts = await bankService.TransferAccount(request.IdFrom, request.IdTo, request.Amount);
 
 
             if (accounts == null)
