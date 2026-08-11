@@ -2,7 +2,6 @@
 {
     public class BankAccount
     {
-        private static int nextAccountId = 1000;
         public int Id { get; private set; }
         public string Owner { get; private set; }
         public decimal Balance { get; private set; }
@@ -14,7 +13,6 @@
             if (balance < 0)
                 throw new ArgumentException("Начальный баланс не может быть отрицательным.");
 
-            Id = ++nextAccountId;
             Owner = owner;
             Balance = balance;
 

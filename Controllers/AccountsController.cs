@@ -9,6 +9,16 @@ namespace BankTop.Controllers
     [ApiController]
     public class AccountsController : ControllerBase
     {
+        private BankAccountResponse ToResponse(BankAccount acc)
+        {
+            return new BankAccountResponse
+            {
+                Id = acc.Id,
+                Owner = acc.Owner,
+                Balance = acc.Balance
+            };
+        }
+
         private readonly BankService bankService;
         public AccountsController(BankService bankService)
         {
@@ -22,9 +32,14 @@ namespace BankTop.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<BankAccount>> CreateAccount(CreateAccountRequest request)
+        public async Task<ActionResult<BankAccountResponse>> CreateAccount(CreateAccountRequest request)
         {
-            return await bankService.CreateAccount(request.Owner, request.Balance);
+            BankAccount acc = await bankService.CreateAccount(request.Owner, request.Balance);
+
+            return CreatedAtAction(
+                nameof(FindAccount), 
+                new {id = acc.Id}, 
+                ToResponse(acc));
         }
 
         [HttpGet ("{id}")]
@@ -37,7 +52,7 @@ namespace BankTop.Controllers
                 return NotFound();
             }
 
-            return Ok(acc);
+            return Ok(ToResponse(acc));
         }
 
         [HttpPost ("{id}/deposit")]
